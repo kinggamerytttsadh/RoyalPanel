@@ -1,0 +1,28 @@
+[Unit]
+Description=RoyalHost Minecraft and Python hosting
+After=network.target mariadb.service mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=royalhost
+Group=royalhost
+WorkingDirectory=/opt/royalhost
+EnvironmentFile=/opt/royalhost/.env
+ExecStart=/opt/royalhost/runtime/node/bin/node --import tsx /opt/royalhost/server.ts
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/royalhost/storage /opt/royalhost/runtime
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=royalhost
+
+[Install]
+WantedBy=multi-user.target

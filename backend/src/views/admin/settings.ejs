@@ -1,0 +1,130 @@
+<%- include('partials/header', { title: 'Settings', activeNav: 'settings', contentHeader: '<h1>Panel Settings<small>Customize your brand and hosting preferences.</small></h1><ol class="breadcrumb"><li><a href="/admin">Admin</a></li><li class="active">Settings</li></ol>' }) %>
+
+<div class="row">
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header with-border">
+                <h3 class="box-title">Panel Settings</h3>
+            </div>
+            <form action="/admin/settings" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="box-body">
+                    <div class="branding">
+                    <h3>Brand assets</h3>
+                    <p>Upload PNG, JPEG or WebP files up to 4 MB or enter an HTTPS image URL. Clear a field to restore its default.</p>
+                    <div class="brandGrid">
+                    <% for(const [k,label] of Object.entries({logo:'Logo',favicon:'Favicon',background:'Login background',banner:'Dashboard banner'})){ %>
+                    <div>
+                      <label for="url-<%= k %>"><%= label %></label>
+                      <img id="preview-<%= k %>" src="<%= brand[k] %>" alt="">
+                      <input class="form-control" id="url-<%= k %>" name="brand[<%= k %>]" value="<%= brand[k] %>">
+                      <input type="file" aria-label="Upload <%= label %>" data-asset="<%= k %>" accept="image/png,image/jpeg,image/webp">
+                    </div>
+                    <% } %></div>
+                    <h3>Panel identity</h3>
+                    <div class="brandGrid">
+                    <% for(const [k,label] of Object.entries({loginTitle:'Login heading',loginIntro:'Login message',registerTitle:'Registration heading',cta:'Dashboard button',subtitle:'Subtitle',tagline:'Login tagline',welcome:'Welcome heading',intro:'Welcome message',discord:'Discord username',minecraft:'Minecraft label',bots:'Bot label',accent:'Accent color',host:'Public game hostname or IPv4',dnsSuffix:'Minecraft subdomain suffix',announcement:'Announcement',support:'Support link',docs:'Knowledge base URL',billing:'Billing portal URL'})){ %>
+                    <div><label for="brand-<%= k %>"><%= label %></label>
+                    <input id="brand-<%= k %>" class="form-control" type="<%= k==='accent'?'color':'text' %>" name="brand[<%= k %>]" value="<%= brand[k] %>"></div>
+                    <% } %>
+                    <div><label>Public registration</label><select class="form-control" name="brand[registration]"><option value="1">Enabled</option><option value="0" <%= brand.registration==='0'?'selected':'' %>>Disabled</option></select></div>
+                    </div>
+                    <p>Use a dedicated suffix such as mc.example.com with a public, DNS-only game hostname. Leave the suffix empty for members to connect their own domains. Optional Cloudflare setup is described in README.md.</p>
+                    <h3>General settings</h3>
+                    </div>
+                    <script>
+                    for(const file of document.querySelectorAll('[data-asset]')){
+                        const k=file.dataset.asset, input=document.getElementById('url-'+k),preview=document.getElementById('preview-'+k);
+                        input.onchange=()=>{if(input.value.startsWith('https://')||input.value.startsWith('/'))preview.src=input.value};
+                        file.onchange=async()=>{
+                            if(!file.files[0])return;
+                            const body=new FormData();body.append('image',file.files[0]);
+                            const save=file.form.querySelector('[type=submit]');save.disabled=true;
+                            try{
+                              const response=await fetch('/api/hosting/brand-image',{method:'POST',body,headers:{'X-CSRF-Token':document.querySelector('meta[name=csrf-token]').content}});
+                              const result=await response.json();
+                              if(!response.ok) throw Error(result.error||'Upload failed');
+                              preview.src=input.value=result.url;
+                            }catch(err){alert(err.message)}finally{save.disabled=false}
+                        }
+                    }
+                    </script>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label class="control-label">Panel Name</label>
+                            <div>
+                                <input type="text" class="form-control" name="app:name" required maxlength="45" value="<%= settings['settings:app:name'] || 'RoyalHost' %>" />
+                                <p class="text-muted"><small>This is the name that is used throughout the panel.</small></p>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label class="control-label">Require 2-Factor Authentication</label>
+                            <div>
+                                <% const level = Number(settings['settings:pterodactyl:auth:2fa_required'] || 0); %>
+                                <div class="btn-group" data-toggle="buttons">
+                                    <label class="btn btn-primary <%= level === 0 ? 'active' : '' %>">
+                                        <input type="radio" name="pterodactyl:auth:2fa_required" autocomplete="off" value="0" <%= level === 0 ? 'checked' : '' %>> Not Required
+                                    </label>
+                                    <label class="btn btn-primary <%= level === 1 ? 'active' : '' %>">
+                                        <input type="radio" name="pterodactyl:auth:2fa_required" autocomplete="off" value="1" <%= level === 1 ? 'checked' : '' %>> Admin Only
+                                    </label>
+                                    <label class="btn btn-primary <%= level === 2 ? 'active' : '' %>">
+                                        <input type="radio" name="pterodactyl:auth:2fa_required" autocomplete="off" value="2" <%= level === 2 ? 'checked' : '' %>> All Users
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label class="control-label">Default Java Runtime</label>
+                            <div>
+                                <select name="java:default_path" class="form-control">
+                                    <option value="">Auto-Select Compatible Runtime</option>
+                                    <% for (const rt of javaRuntimes) { %>
+                                    <option value="<%= rt.path %>" <%= settings['settings:java:default_path'] === rt.path ? 'selected' : '' %>>Java <%= rt.majorVersion %> (<%= rt.rawVersion %>) - <%= rt.path %></option>
+                                    <% } %>
+                                </select>
+                                <p class="text-muted"><small>Default Java executable for Minecraft servers when set to auto-detect.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr style="border-top-color:#3c4b5c;margin:15px 0 20px;">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label class="control-label">Playit.gg Tunnel Integration</label>
+                            <div>
+                                <% const isPlayitOn = String(settings['settings:playit:enabled'] || '0') === '1' || String(settings['settings:playit:enabled'] || '0') === 'true'; %>
+                                <div class="btn-group" data-toggle="buttons">
+                                    <label class="btn btn-primary <%= !isPlayitOn ? 'active' : '' %>">
+                                        <input type="radio" name="playit:enabled" autocomplete="off" value="0" <%= !isPlayitOn ? 'checked' : '' %>> Disabled
+                                    </label>
+                                    <label class="btn btn-primary <%= isPlayitOn ? 'active' : '' %>">
+                                        <input type="radio" name="playit:enabled" autocomplete="off" value="1" <%= isPlayitOn ? 'checked' : '' %>> Enabled
+                                    </label>
+                                </div>
+                                <p class="text-muted" style="margin-top:8px;">
+                                    <small>Disabled by default. Enable to unlock the Playit.gg PM2 tab in Admin and all server pages. Disabling immediately hides all Playit.gg options and stops any running Playit.gg agents.</small>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="control-label">Themes &amp; Extensions Browser</label>
+                            <div>
+                                <a href="/admin/browser" class="btn btn-default">
+                                    <i class="fa fa-puzzle-piece"></i> Advanced theme catalog
+                                </a>
+                                <p class="text-muted" style="margin-top:8px;">
+                                    <small>Active theme: <strong><%= activeTheme ? activeTheme.name : 'Default' %></strong>. For classic advanced pages only.</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-footer">
+                    <button type="submit" class="btn btn-sm btn-primary pull-right">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

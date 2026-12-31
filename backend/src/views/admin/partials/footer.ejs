@@ -1,0 +1,31 @@
+                </section>
+            </div>
+            <div class="rhCredit"><%= siteName %> · Discord · <%= brand.discord %></div>
+        </div>
+        <script src="/js/keyboard.polyfill.js" type="application/javascript"></script>
+        <script>keyboardeventKeyPolyfill.polyfill();</script>
+        <script src="/themes/pterodactyl/vendor/jquery/jquery.min.js"></script>
+        <script src="/themes/pterodactyl/vendor/sweetalert/sweetalert.min.js"></script>
+        <script src="/themes/pterodactyl/vendor/bootstrap/bootstrap.min.js"></script>
+        <script src="/themes/pterodactyl/vendor/slimscroll/jquery.slimscroll.min.js"></script>
+
+        <script src="/themes/pterodactyl/vendor/bootstrap-notify/bootstrap-notify.min.js"></script>
+        <script src="/themes/pterodactyl/vendor/select2/select2.full.min.js"></script>
+        <script src="/themes/pterodactyl/vendor/lodash/lodash.js"></script>
+        <script src="/themes/pterodactyl/js/admin/functions.js"></script>
+        <script src="/js/autocomplete.js" type="application/javascript"></script>
+        <script>
+            $(function () {
+                $('[data-toggle="tooltip"]').tooltip();
+                var csrf = $('meta[name="_token"]').attr('content');
+                if (csrf) {
+                    $('form[method="POST"], form[method="post"]').each(function () {
+                        if ($(this).find('input[name="_token"]').length === 0) {
+                            $('<input>').attr({ type: 'hidden', name: '_token', value: csrf }).appendTo(this);
+                        }
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

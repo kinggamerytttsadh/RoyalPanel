@@ -1,0 +1,32 @@
+<%- include('partials/header',{title:'Create Service',activeNav:'servers',contentHeader:bot?'<h1>Create Bot<small>Python 3 hosting</small></h1>':'<h1>Create Server<small>Minecraft hosting</small></h1>'}) %>
+<form action="/admin/servers/new" method="POST" class="newService">
+<input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="tabs"><a class="btn <%= !bot?'btn-primary':'btn-default' %>" href="/admin/servers/new">Minecraft</a><a class="btn <%= bot?'btn-primary':'btn-default' %>" href="/admin/servers/new?type=python">Python Bot</a></div>
+<div class="columns">
+<section class="card pad stack">
+<h3>Service details</h3>
+<label><%= bot?'Bot':'Server' %> name<input class="form-control" name="name" required maxlength="90" placeholder="<%= bot?'MyDiscordBot':'My Minecraft Server' %>"></label>
+<label>Owner<select class="form-control" name="owner_id" required><% for(const user of users){ %><option value="<%= user.id %>" <%= user.id===currentUser.id?'selected':'' %>><%= user.username %> · <%= user.email %></option><% } %></select></label>
+<label>Description<textarea name="description" class="form-control" rows="2"></textarea></label>
+<label>Software<select class="form-control" name="egg_id" required><% for(const egg of eggs.filter(e=>(e.software_type==='python')===bot)){ %><option value="<%= egg.id %>" data-startup="<%= egg.startup %>"><%= egg.name %></option><% } %></select></label>
+<% if(bot){ %><p>A Discord starter script and requirements.txt will be created. Configure the token and install requirements in bot settings or upload your own script.</p>
+<% } else { %>
+<label>Port<select name="allocation_id" class="form-control" required><% for(const a of freeAllocations){ %><option value="<%= a.id %>"><%= a.ip %>:<%= a.port %></option><% } %></select></label>
+<% if(!freeAllocations.length){ %><a href="/admin/allocations">Add a port allocation first</a><% } %>
+<div class="columns"><label>Minecraft version<input class="form-control" name="minecraft_version" value="latest" required></label>
+<label>Java runtime<select name="image" class="form-control"><option value="java:auto">Auto-detect</option><% for(const v of [26,25,21,17,11,8]){ %><option value="java:<%= v %>">Java <%= v %></option><% } %></select></label></div>
+<% } %></section>
+<section class="card pad stack"><h3>Resource allocations</h3>
+<div class="columns"><% for(const [key,label,value] of [['memory','Memory (MB)',bot?512:2048],['disk','Disk (MB)',bot?1024:10240],['cpu','CPU (%)',0],['backup_limit','Backups',5],['database_limit','Databases',0],['allocation_limit','Ports',bot?0:1]]){ %>
+<label><%= label %><input type="number" min="0" class="form-control" name="<%= key %>" value="<%= value %>" required></label><% } %></div>
+<p>Services share the panel’s operating system account. Assign only trusted owners. Resource allocations are not OS-level limits.</p>
+<% if(!bot){ %>
+<label>Startup command<input class="form-control" name="startup" required></label>
+<label><input name="skip_scripts" type="checkbox" value="1"> Skip automatic software download</label>
+<label><input name="start_on_completion" type="checkbox" value="1"> Start after installation</label>
+<p>Installing Minecraft writes eula=true. Review the <a href="https://www.minecraft.net/eula" target="_blank" rel="noreferrer">Minecraft EULA</a> before continuing.</p>
+<script>const egg=document.querySelector('[name=egg_id]');egg.onchange=()=>document.querySelector('[name=startup]').value=egg.selectedOptions[0].dataset.startup;egg.onchange()</script>
+<% } %>
+<button class="btn btn-primary" type="submit" <%= !bot&&!freeAllocations.length?'disabled':'' %>>Create <%= bot?'Bot':'Server' %></button>
+</section></div></form>
+<%- include('partials/footer') %>

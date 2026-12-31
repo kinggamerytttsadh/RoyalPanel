@@ -1,0 +1,19 @@
+<%- include('partials/header',{title:'Admin Panel',activeNav:'overview',contentHeader:'<h1>Admin Panel<small>Manage your hosting platform</small></h1>'}) %>
+<div class="metrics">
+<% for(const [label,val,icon] of [['Total Users',stats.users,'users'],['Minecraft Servers',stats.servers-bots,'server'],['Python Bots',bots,'robot'],['Allocations',stats.allocations,'network-wired']]){ %>
+<div class="card metric"><div><i class="fa fa-<%= icon %>"></i> <%= label %><strong><%= val %></strong></div></div>
+<% } %></div>
+<div class="adminOverview">
+<div class="card pad"><h3>Recent Activity</h3>
+<% if(!activity.length){ %>No recent activity<% } %>
+<% for(const row of activity){ %>
+<div class="item"><b><i class="fa fa-user-circle"></i> <%= row.username||'Guest' %></b><span><%= row.event %></span><small><%= String(row.created_at).slice(0,16) %> UTC</small></div>
+<% } %></div>
+<div class="card pad stack"><h3>Quick Actions</h3>
+<a class="btn btn-primary" href="/admin/servers/new"><i class="fa fa-plus"></i> Create Server</a>
+<a class="btn btn-primary" href="/admin/servers/new?type=python"><i class="fa fa-robot"></i> Create Bot</a>
+<a class="btn btn-default" href="/admin/users">Manage Users</a>
+<a class="btn btn-default" href="/admin/settings">Branding &amp; Settings</a>
+<a class="btn btn-default" href="/support">Support Tickets</a></div></div>
+<div class="card pad">Node.js <%= nodeVersion %> · Database <%= dbDriver %> · <%= javaRuntimes.length %> Java runtime(s) detected</div>
+<%- include('partials/footer') %>

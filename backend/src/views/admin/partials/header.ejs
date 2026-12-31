@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title><%= siteName %> - <%= title %></title>
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <meta name="_token" content="<%= csrfToken %>">
+
+        <meta name="csrf-token" content="<%= csrfToken %>">
+        <link rel="icon" href="<%= brand.favicon %>">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/select2/select2.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/adminlte/admin.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/adminlte/colors/skin-blue.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/sweetalert/sweetalert.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/vendor/animate/animate.min.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/css/pterodactyl.css">
+        <link rel="stylesheet" href="/themes/pterodactyl/css/checkbox.css">
+        <link rel="stylesheet" href="/royal/fa/css/all.min.css">
+        <link rel="stylesheet" href="/royal/fa/css/v4-shims.min.css">
+        <link rel="stylesheet" href="/royal/app.css">
+        <link rel="stylesheet" href="/royal/admin.css">
+    </head>
+    <body class="rhAdmin">
+        <div id="app" data-context="<%= JSON.stringify({brand,user:{username:currentUser.username,root_admin:true},name:siteName,playit:playitEnabled}) %>"></div>
+        <script defer src="/royal/app.js"></script>
+        <div class="rhAdminWrap">
+            <div class="rhAdminPage">
+                <section class="content-header">
+                    <%- contentHeader %>
+                </section>
+                <section class="content">
+                    <% if (flashError) { %>
+                    <div class="row"><div class="col-xs-12"><div class="alert alert-danger alert-dismissable" role="alert"><%= flashError %></div></div></div>
+                    <% } %>
+                    <% if (flashSuccess) { %>
+                    <div class="row"><div class="col-xs-12"><div class="alert alert-success alert-dismissable" role="alert"><%= flashSuccess %></div></div></div>
+                    <% } %>

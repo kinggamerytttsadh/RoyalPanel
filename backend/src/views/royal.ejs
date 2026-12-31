@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="csrf-token" content="<%= csrfToken %>">
+<title><%= siteConfiguration.name %></title>
+<link rel="icon" href="<%= brand.favicon %>">
+<meta name="theme-color" content="<%= brand.accent %>">
+<link rel="stylesheet" href="/royal/app.css">
+</head><body>
+<div id="app" data-context="<%= JSON.stringify({brand,user:pterodactylUser,name:siteConfiguration.name,playit:playitEnabled,mail:Boolean(process.env.SMTP_URL)}) %>"></div>
+<script defer src="/royal/app.js"></script></body></html>

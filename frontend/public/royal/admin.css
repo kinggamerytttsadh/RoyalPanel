@@ -1,0 +1,305 @@
+body.rhAdmin,
+html:has(.rhAdmin) {
+    background: #030211 !important;
+    font-family: Outfit, Arial, sans-serif;
+    color: #faf7ff;
+}
+.rhAdminWrap {
+    margin-left: var(--side);
+    padding: 0 calc(var(--gap) * 1.3);
+    min-width: 0;
+}
+.rhAdminPage .content-header {
+    padding: 24px 0;
+}
+.rhAdminPage .content {
+    padding: 0;
+}
+.rhAdmin h1,
+.rhAdmin h3,
+.rhAdmin h2 {
+    color: white;
+    font-family: inherit;
+    font-weight: 650;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+.rhAdmin h3 {
+    font-size: 19px;
+}
+.rhAdminPage .content-header h1 {
+    font-size: 32px;
+}
+.rhAdminPage h1 small {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 16px;
+    color: #cdbef3;
+}
+.rhAdminPage h3.box-title {
+    font-weight: 600;
+}
+.rhAdminPage .box {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #08061b;
+    box-shadow: none;
+}
+.rhAdminPage .box-header,
+.rhAdminPage .box-footer {
+    padding: 16px;
+    background: #100b29;
+    color: white;
+    border-color: var(--line);
+}
+.rhAdminPage .box-body {
+    padding: 20px;
+}
+.rhAdminPage .box-body.no-padding {
+    overflow: auto;
+}
+.rhAdminPage .box-tools {
+    top: 10px;
+}
+.rhAdminPage .box .table,
+.rhAdminPage .table > tbody > tr,
+.rhAdminPage pre,
+.rhAdminPage code {
+    background: #080619;
+    color: #e1dafa;
+}
+.rhAdminPage .table > tbody > tr > td,
+.rhAdminPage .table > tbody > tr > th,
+.rhAdminPage .table > thead > tr > th {
+    border-color: #291948;
+    background: transparent;
+    vertical-align: middle;
+    padding: 12px;
+}
+.rhAdminPage .table > tbody > tr:hover {
+    background: #120d2d;
+}
+.rhAdminPage .table tr th {
+    color: #dcd1f9;
+}
+.rhAdmin .text-muted,
+.rhAdminPage p,
+.rhAdminPage .breadcrumb,
+.rhAdminPage .breadcrumb .active {
+    color: #b4acce !important;
+}
+.rhAdminPage .breadcrumb {
+    background: none;
+}
+.rhAdminPage a:not(.btn) {
+    color: var(--soft);
+}
+.rhAdminPage .form-control,
+.rhAdminPage input[type='text'],
+.rhAdminPage select,
+.rhAdminPage textarea {
+    background: #0d0925 !important;
+    border: 1px solid #392760 !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 9px 12px;
+    height: auto;
+    box-shadow: none;
+    font-size: 14px;
+}
+.rhAdminPage .form-control:focus {
+    border-color: var(--accent) !important;
+}
+.rhAdminPage label {
+    font-weight: 500;
+    color: #e1dcf8;
+    margin-bottom: 7px;
+    min-width: 0;
+}
+.rhAdminPage label > .form-control {
+    margin-top: 7px;
+}
+.rhAdminPage .btn {
+    background: #191038;
+    border: 1px solid #41257a;
+    color: #faf9ff;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 550;
+    transition: filter 0.15s;
+}
+.rhAdminPage .btn-primary,
+.rhAdminPage .btn-success,
+.rhAdminPage .btn-info,
+.rhAdminPage .btn-group label.active {
+    background: var(--gradient);
+    border-color: #9c3eff;
+    color: white;
+}
+.rhAdminPage .btn-danger {
+    background: #3b1027;
+    color: #ff7b97;
+    border-color: #691c42;
+}
+.rhAdminPage .btn:hover {
+    filter: brightness(1.25);
+}
+.rhAdminPage .btn-xs {
+    padding: 5px 9px;
+    font-size: 12px;
+}
+.rhAdminPage .btn-group label:not(.active) {
+    background: #160e32;
+    border-color: #382458;
+}
+.rhAdminPage .alert {
+    background: #211442 !important;
+    border: 1px solid #7545cc;
+    color: white !important;
+}
+.rhAdminPage .alert-danger {
+    background: #371124 !important;
+    border-color: #912245;
+}
+.rhAdminPage .metric {
+    padding: 24px;
+    font-size: 17px;
+}
+.rhAdminPage .metric strong {
+    font-size: 32px;
+    margin-top: 15px;
+}
+.rhAdminPage .fa {
+    color: #c78aff;
+    margin-right: 6px;
+}
+.rhAdminPage .btn i {
+    color: white;
+}
+.adminOverview {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr;
+    gap: var(--gap);
+    margin: var(--gap) 0;
+}
+.adminOverview .card {
+    max-height: 400px;
+    overflow: auto;
+}
+.adminOverview h3 {
+    margin-bottom: 12px;
+}
+.adminOverview .item {
+    padding: 17px 0;
+    color: #ccc5e9;
+}
+.adminOverview small {
+    font-size: 13px;
+    margin-left: auto;
+}
+.rhCredit {
+    color: #9688b4;
+    padding: 24px 0;
+    font-size: 13px;
+}
+.brandGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+    gap: 18px;
+    margin: 15px 0 25px;
+}
+.brandGrid img {
+    background: #02010c;
+    display: block;
+    border: 1px solid var(--line);
+    width: 100%;
+    object-fit: contain;
+    height: 90px;
+    margin: 5px 0 10px;
+    border-radius: 10px;
+}
+.brandGrid input[type='file'] {
+    max-width: 100%;
+    font-size: 12px;
+    margin-top: 7px;
+}
+.brandGrid input::file-selector-button {
+    background: #2a1651;
+    color: white;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+}
+.branding h3 {
+    margin: 16px 0;
+}
+.rhAdminPage .newService .tabs {
+    margin: 0 0 20px;
+}
+.rhAdminPage .newService .stack {
+    gap: 14px;
+}
+.rhAdminPage .newService label {
+    display: block;
+}
+.newService input[type='checkbox'] {
+    accent-color: var(--accent);
+    width: 17px;
+    height: 17px;
+    vertical-align: middle;
+}
+.rhAdmin .rhLogo strong {
+    color: white;
+}
+.rhAdmin #app aside {
+    padding-top: 20px;
+}
+.rhAdmin #app nav {
+    margin-top: 18px;
+    gap: 3px;
+}
+.rhAdmin #app nav a {
+    padding: 11px 12px;
+}
+.rhAdmin #app .profile small {
+    color: white;
+}
+.rhAdmin #app .top {
+    position: relative;
+}
+@media (max-width: 800px) {
+    .adminOverview {
+        grid-template-columns: 1fr;
+    }
+    .rhAdminPage .item {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+    .rhAdminPage .box-header > .box-tools {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+    .rhAdminPage .metric {
+        font-size: 14px;
+        padding: 15px;
+    }
+    .rhAdminPage .content-header h1 {
+        font-size: 26px;
+    }
+    .rhAdminPage .row {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+    .rhAdminPage .box-body {
+        padding: 14px;
+    }
+    .rhAdminPage .breadcrumb {
+        display: none;
+    }
+    .rhAdminPage .btn {
+        white-space: normal;
+    }
+}
